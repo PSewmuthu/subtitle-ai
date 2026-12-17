@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     cors_methods: str = "*"
     cors_headers: str = "*"
 
+    # Subtitle Settings
+    max_upload_size_mb: int = 20
+    max_cues: int = 12000
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
