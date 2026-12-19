@@ -1,3 +1,4 @@
+import re
 import pysubs2
 from pathlib import Path
 from app.models.file_models import SubtitleCue
@@ -66,3 +67,19 @@ def render_subtitle(cues: list[SubtitleCue], translations: dict[int, str], forma
             start=cue.start_ms, end=cue.end_ms, text=translated_text))
 
     return subs.to_string(format=format)
+
+
+def safe_filename(filename: str) -> str:
+    """
+    Sanitizes a filename by removing potentially unsafe characters.
+
+    Args:
+        filename (str): The original filename.
+
+    Returns:
+        str: The sanitized filename.
+    """
+    base = Path(filename or "subtitle.srt").name
+    base = re.sub(r"[^\w.() -]", "_", base).strip(" .")
+
+    return base or "subtitle.srt"

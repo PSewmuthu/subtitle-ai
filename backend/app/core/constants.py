@@ -20,3 +20,6 @@ LLM_PROVIDERS: Final[dict[str, str]] = {
 
 # Retryable HTTP status codes for LLM requests.
 RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504}
+
+# Maximum number of batch jobs that can be stored in memory at any given time.
+MAX_STORED_BATCH_JOBS = 20
