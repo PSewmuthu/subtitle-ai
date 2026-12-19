@@ -14,11 +14,11 @@ class Settings(BaseSettings):
     max_cues: int = 12000
 
     # LLM API Settings
-    llm_provider: str = None
-    llm_api_key: str = None
-    llm_model_name: str = None
-    llm_base_url: str = None
-    llm_fallback_model_name: str = None
+    llm_provider: str | None = None
+    llm_api_key: str | None = None
+    llm_model_name: str | None = None
+    llm_base_url: str | None = None
+    llm_fallback_model_name: str | None = None
 
     llm_batch_size: int = 8
     llm_context_cues: int = 5
