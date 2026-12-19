@@ -1,7 +1,6 @@
 import random
 import asyncio
 from openai import AsyncOpenAI, APITimeoutError, APIConnectionError
-from abc import ABC, abstractmethod
 from typing import Callable, Awaitable
 from app.core.config import settings
 from app.core.constants import LLM_PROVIDERS, RETRYABLE_STATUS_CODES
@@ -14,7 +13,7 @@ class TranslationError(RuntimeError):
 ProgressCallback = Callable[[dict], Awaitable[None]]
 
 
-class LLM(ABC):
+class LLM():
     def __init__(self, system_prompt: str = None):
         self.system_prompt = system_prompt
         self.provider = settings.llm_provider.strip()
