@@ -202,3 +202,35 @@ async def translate_request(request: TranslateRequest, progress: ProgressCallbac
             id=cue.id, translated_text=translated[cue.id]) for cue in request.cues],
         warnings=warnings
     )
+
+
+async def event_stream(request: TranslateRequest):
+    queue: asyncio.Queue = asyncio.Queue()
+
+    async def publish(event: dict):
+        await queue.put(event)
+
+    async def worker():
+        try:
+            result = await translate_request(request, publish)
+            await queue.put({"type": "complete", "stage": "complete", "status": "Translation completed successfully", "percent": 100, "completed_cues": len(request.cues), "total_cues": len(request.cues), "source_language": result.source_language, "confidence": result.confidence, "translations": [item.model_dump() for item in result.translations], "warnings": result.warnings})
+        except Exception as e:
+            await queue.put({"type": "error", "stage": "error", "status": str(e), "percent": 0})
+        finally:
+            await queue.put(None)
+
+    task = asyncio.create_task(worker())
+
+    try:
+        yield f"data: {json.dumps({'type': 'status', 'stage': 'starting', 'status': 'Preparing translation...', 'percent': 0, 'total_cues': len(request.cues)}, ensure_ascii=False)}\n\n"
+
+        while True:
+            item = await queue.get()
+            if item is None:
+                break
+
+            item.setdefault("type", "progress")
+            yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
+    finally:
+        if not task.done():
+            task.cancel()
