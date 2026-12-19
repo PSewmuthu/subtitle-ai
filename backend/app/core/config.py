@@ -14,10 +14,11 @@ class Settings(BaseSettings):
     max_cues: int = 12000
 
     # LLM API Settings
-    llm_provider: str = ""
-    llm_api_key: str = ""
-    llm_model_name: str = ""
-    llm_fallback_model_name: str = ""
+    llm_provider: str = None
+    llm_api_key: str = None
+    llm_model_name: str = None
+    llm_base_url: str = None
+    llm_fallback_model_name: str = None
 
     llm_batch_size: int = 8
     llm_context_cues: int = 5
@@ -29,9 +30,7 @@ class Settings(BaseSettings):
     llm_batch_delay: float = 2.0
     llm_request_timeout: float = 120.0
 
-    openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    openrouter_site_url: str = "http://localhost:5173"
-    openrouter_app_name: str = "Subtitle AI"
+    app_name: str = "Subtitle AI"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

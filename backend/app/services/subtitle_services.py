@@ -1,13 +1,7 @@
 import pysubs2
 from pathlib import Path
 from app.models.file_models import SubtitleCue
-
-SUPPORTED_SUBTITLE_FORMATS = {
-    ".srt": "srt",
-    ".vtt": "vtt",
-    ".ass": "ass",
-    ".ssa": "ass"
-}
+from app.core.constants import SUPPORTED_SUBTITLE_FORMATS
 
 
 def parse_subtitle(data: bytes, filename: str, max_cues: int) -> tuple[list[SubtitleCue], str]:
