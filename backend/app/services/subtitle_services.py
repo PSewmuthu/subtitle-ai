@@ -43,3 +43,26 @@ def parse_subtitle(data: bytes, filename: str, max_cues: int) -> tuple[list[Subt
             f"Subtitle file exceeds the maximum allowed cues of {max_cues}.")
 
     return cues, SUPPORTED_SUBTITLE_FORMATS[ext]
+
+
+def render_subtitle(cues: list[SubtitleCue], translations: dict[int, str], format: str) -> str:
+    """
+    Renders a list of SubtitleCue objects into a subtitle file format.
+
+    Args:
+        cues (list[SubtitleCue]): A list of SubtitleCue objects.
+        translations (dict[int, str]): A dictionary mapping cue IDs to translated text.
+        format (str): The subtitle format to render (e.g., "srt", "vtt", "ass", "ssa").
+
+    Returns:
+        str: The rendered subtitle content as a string.
+    """
+    subs = pysubs2.SSAFile()
+
+    for cue in cues:
+        translated_text = translations.get(
+            cue.id, cue.text).replace("\n", r"\N")
+        subs.events.append(pysubs2.SSAEvent(
+            start=cue.start_ms, end=cue.end_ms, text=translated_text))
+
+    return subs.to_string(format=format)
