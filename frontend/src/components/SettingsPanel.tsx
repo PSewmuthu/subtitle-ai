@@ -26,17 +26,17 @@ function SettingsPanel({
 	onTranslateAll,
 }: SettingsPanelProps) {
 	return (
-		<div className="panel settings-panel">
+		<section className="panel settings-panel" aria-labelledby="settings-title">
 			<div className="section-title">
 				<span className="step">02</span>
 				<div>
-					<h2>Translation settings</h2>
-					<p>Apply the same localization preferences to all files.</p>
+					<h2 id="settings-title">Choose your translation style</h2>
+					<p>These preferences apply to every file in this batch.</p>
 				</div>
 			</div>
 
 			<label className="field">
-				Dialogue style
+				<span>Dialogue style</span>
 				<select
 					value={settings.style}
 					onChange={(e) =>
@@ -52,7 +52,7 @@ function SettingsPanel({
 			</label>
 
 			<label className="field">
-				Profanity handling
+				<span>Profanity handling</span>
 				<select
 					value={settings.profanity}
 					onChange={(e) =>
@@ -76,31 +76,30 @@ function SettingsPanel({
 				<span>
 					<b>Natural Sinhala-English mix</b>
 					<small>
-						Keep English words where Sri Lankan speakers would naturally use
-						them.
+						Keep familiar English words where they sound natural.
 					</small>
 				</span>
 			</label>
 
 			<label className="field">
-				Character / scene notes
+				<span>Character and scene notes <small>Optional</small></span>
 				<textarea
-					rows={2}
+					rows={3}
 					value={settings.characterNotes}
 					onChange={(e) => onUpdateSetting("characterNotes", e.target.value)}
 					disabled={!!busy}
-					placeholder="Optional: John and Sarah are close friends. Keep their dialogue casual."
+					placeholder="e.g. Maya and Nimal are siblings; keep their banter warm and casual."
 				/>
 			</label>
 
 			<label className="field">
-				Translation glossary
+				<span>Preferred translations <small>Optional</small></span>
 				<textarea
-					rows={2}
+					rows={3}
 					value={settings.glossary}
 					onChange={(e) => onUpdateSetting("glossary", e.target.value)}
 					disabled={!!busy}
-					placeholder="One term per line: Source term=Preferred Sinhala term"
+					placeholder={"One term per line, like:\nHello=ආයුබෝවන්"}
 				/>
 			</label>
 
@@ -112,7 +111,10 @@ function SettingsPanel({
 				<Sparkles size={17} /> Translate {pendingCount} file
 				{pendingCount === 1 ? "" : "s"} into Sinhala
 			</button>
-		</div>
+			{!pendingCount && !busy && (
+				<p className="button-hint">Add and parse files to get started.</p>
+			)}
+		</section>
 	);
 }
 

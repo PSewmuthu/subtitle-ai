@@ -20,13 +20,17 @@ function UploadPanel({
 	onParseFiles,
 	onRemoveItem,
 }: UploadPanelProps) {
+	const parseCount = items.filter(
+		(item) => item.status === "queued" || item.status === "parse_error",
+	).length;
+
 	return (
-		<div className="panel upload-panel">
+		<section className="panel upload-panel" aria-labelledby="upload-title">
 			<div className="section-title">
 				<span className="step">01</span>
 				<div>
-					<h2>Upload subtitle files</h2>
-					<p>Select multiple SRT, VTT, ASS or SSA files at once.</p>
+					<h2 id="upload-title">Add your subtitle files</h2>
+					<p>Choose one file or build a batch. You can add several at once.</p>
 				</div>
 			</div>
 
@@ -49,9 +53,9 @@ function UploadPanel({
 					}}
 				/>
 				<Upload size={27} />
-				<strong>Choose multiple subtitle files</strong>
-				<span>or drag files here · multi-select supported</span>
-				<small>Maximum 20 MB per file · UTF-8 recommended</small>
+				<strong>Drop subtitle files here</strong>
+				<span className="dropzone-action">Browse files</span>
+				<small>SRT · VTT · ASS · SSA <i /> Up to 20 MB each</small>
 			</label>
 
 			<div className="upload-actions">
@@ -60,11 +64,14 @@ function UploadPanel({
 					{items.length} file{items.length === 1 ? "" : "s"} in queue
 				</span>
 				<button
-					className="button secondary"
+					className="button secondary parse-button"
 					disabled={!hasQueued || !!busy}
 					onClick={onParseFiles}
 				>
-					<FileText size={16} /> Parse files
+					<FileText size={16} />
+					{parseCount
+						? `Parse ${parseCount} file${parseCount === 1 ? "" : "s"}`
+						: "Parse files"}
 				</button>
 			</div>
 
@@ -107,7 +114,7 @@ function UploadPanel({
 					))}
 				</div>
 			)}
-		</div>
+		</section>
 	);
 }
 
