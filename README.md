@@ -38,9 +38,38 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. The frontend uses `http://localhost:8000/api` by default. Set `VITE_API_BASE_URL` in the relevant Vite environment file if your backend is hosted elsewhere.
+
+## Production with Docker Compose
+
+Configure `backend/.env` as described above, then build and start the production services:
+
+```bash
+docker compose up --build -d
+```
+
+Open http://localhost. The frontend is served as a static site by unprivileged Nginx, which proxies `/api` requests (including streamed translation updates) to the backend service. `frontend/.env.production` is applied at image build time; its `VITE_API_BASE_URL` is public client configuration, not a place for secrets.
+
+Stop the services with `docker compose down`.
+
+## Batch translation and downloads
+
+The frontend parses each selected file with `POST /api/parse`, then sends the parsed files together to `POST /api/batch/translate/stream`. The SSE stream reports file-level and overall progress. Files are translated sequentially to respect provider rate limits.
+
+As soon as a file completes, it is stored temporarily by the backend and can be downloaded using `GET /api/batch/{job_id}/files/{file_id}/download`. Selected or all completed files can be packaged with `POST /api/batch/{job_id}/download-zip` using `{"file_ids": ["..."]}`.
+
+The older `POST /api/translate/stream`, `POST /api/translate`, and `POST /api/export` endpoints remain available for compatibility.
+
 ## Notes
 
 - Per-file percentage is calculated from completed translation batches followed by validation; the overall percentage is weighted by subtitle cue count, not an LLM-generated estimate.
 - Completed outputs are held in backend memory for up to the most recent 20 batch jobs. Restarting the backend clears these temporary results; download completed files before restarting.
 - Providers and models are subject to their own capacity, rate limits, API compatibility, and model-specific constraints. Retries reduce transient failures but cannot guarantee uninterrupted availability.
-- Keep your API key private and do not commit `.env` to source control.

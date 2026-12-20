@@ -25,3 +25,4 @@ dist-ssr
 
 # Env files
 .env.development
+.env.production
