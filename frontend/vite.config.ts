@@ -1,12 +1,14 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
-const env = loadEnv("", process.cwd(), "");
-
 // https://vite.dev/config/
-export default defineConfig({
-	plugins: [react()],
-	server: {
-		port: env.UI_PORT ? parseInt(env.UI_PORT) : 5173,
-	},
+export default defineConfig(({ mode }) => {
+	const env = loadEnv(mode, process.cwd(), "");
+
+	return {
+		plugins: [react()],
+		server: {
+			port: env.UI_PORT ? Number(env.UI_PORT) : 5173,
+		},
+	};
 });

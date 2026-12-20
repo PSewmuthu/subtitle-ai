@@ -1,6 +1,7 @@
 import type { EndpointConfig } from "./endpoints";
 
-const BASE_URL = import.meta.env.BASE_URL || "http://localhost:8000/api";
+const API_BASE_URL =
+	import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api";
 
 interface ApiRequestOptions {
 	body?: unknown;
@@ -9,7 +10,9 @@ interface ApiRequestOptions {
 }
 
 function buildApiUrl(path: string): string {
-	return `${BASE_URL}${path}`;
+	const baseUrl = API_BASE_URL.replace(/\/+$/, "");
+	const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+	return `${baseUrl}${normalizedPath}`;
 }
 
 async function apiClient(
