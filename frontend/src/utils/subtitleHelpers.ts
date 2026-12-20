@@ -1,5 +1,5 @@
-function parseGlossaryText(rawGlossary) {
-	const terms = {};
+function parseGlossaryText(rawGlossary: string): Record<string, string> {
+	const terms: Record<string, string> = {};
 	rawGlossary
 		.split("\n")
 		.filter(Boolean)
@@ -12,7 +12,10 @@ function parseGlossaryText(rawGlossary) {
 	return terms;
 }
 
-function triggerBrowserDownload(urlOrBlob, filename) {
+function triggerBrowserDownload(
+	urlOrBlob: string | Blob,
+	filename: string,
+): void {
 	const isBlob = urlOrBlob instanceof Blob;
 	const href = isBlob ? URL.createObjectURL(urlOrBlob) : urlOrBlob;
 
