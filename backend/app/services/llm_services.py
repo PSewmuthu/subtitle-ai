@@ -16,13 +16,14 @@ ProgressCallback = Callable[[dict], Awaitable[None]]
 class LLM():
     def __init__(self, system_prompt: str = None):
         self.system_prompt = system_prompt
-        self.provider = settings.llm_provider.strip()
-        self.model_name = settings.llm_model_name.strip()
-        self.api_key = settings.llm_api_key.strip()
-        self.fallback_model_name = settings.llm_fallback_model_name.strip()
+        self.provider = (settings.llm_provider or "").strip()
+        self.model_name = (settings.llm_model_name or "").strip()
+        self.api_key = (settings.llm_api_key or "").strip()
+        self.fallback_model_name = (
+            settings.llm_fallback_model_name or "").strip()
 
         self._check_requirements()
-        self.base_url = self.get_base_url()
+        self.base_url = self._get_base_url()
 
         self.client = AsyncOpenAI(
             api_key=self.api_key,
@@ -46,7 +47,8 @@ class LLM():
                 f"LLM_PROVIDER '{self.provider}' is not supported. Supported providers are: {', '.join(_valid_providers)}."
             )
 
-        if (self.provider.lower() not in LLM_PROVIDERS.keys()) and (not settings.llm_base_url.strip()):
+        if (self.provider.lower() not in LLM_PROVIDERS) and (
+                not (settings.llm_base_url or "").strip()):
             raise TranslationError(
                 "LLM_BASE_URL is not configured. Add your LLM provider's base URL to environment variables."
             )
@@ -62,7 +64,7 @@ class LLM():
             )
 
     def _get_base_url(self) -> str:
-        config_base_url = settings.llm_base_url.strip()
+        config_base_url = (settings.llm_base_url or "").strip()
 
         if config_base_url:
             return config_base_url.rstrip("/")
