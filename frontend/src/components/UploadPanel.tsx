@@ -55,7 +55,9 @@ function UploadPanel({
 				<Upload size={27} />
 				<strong>Drop subtitle files here</strong>
 				<span className="dropzone-action">Browse files</span>
-				<small>SRT · VTT · ASS · SSA <i /> Up to 20 MB each</small>
+				<small>
+					SRT · VTT · ASS · SSA <i /> Up to 20 MB each
+				</small>
 			</label>
 
 			<div className="upload-actions">

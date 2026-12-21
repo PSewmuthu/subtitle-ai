@@ -28,6 +28,7 @@ function useSubtitleBatch() {
 		style: "natural",
 		profanity: "contextual",
 		preserveEnglish: true,
+		quality: "balanced",
 		glossary: "",
 		characterNotes: "",
 	});
@@ -179,6 +180,7 @@ function useSubtitleBatch() {
 				style: settings.style,
 				profanity: settings.profanity,
 				preserve_english: settings.preserveEnglish,
+				quality: settings.quality,
 				glossary: parseGlossaryText(settings.glossary),
 				character_notes: settings.characterNotes,
 			},
