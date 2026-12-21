@@ -2,6 +2,10 @@
 
 A context-aware subtitle localization app that translates SRT, VTT, ASS and SSA subtitles into natural Sri Lankan Sinhala. The backend uses the OpenAI Python SDK with supported OpenAI-compatible LLM provider APIs and streams live progress to the React frontend using Server-Sent Events (SSE).
 
+> **Important: Free-tier API limits**
+>
+> Free-tier model APIs may be rate-limited, reach their usage quota, or become temporarily unavailable. This can interrupt a translation before it completes, even when processing a single file. For more dependable completion, use a paid API tier. Paid access can still be subject to provider outages and limits.
+
 ## Features
 
 - Subtitle upload, parsing and source-language detection.
@@ -67,6 +71,22 @@ The frontend parses each selected file with `POST /api/parse`, then sends the pa
 As soon as a file completes, it is stored temporarily by the backend and can be downloaded using `GET /api/batch/{job_id}/files/{file_id}/download`. Selected or all completed files can be packaged with `POST /api/batch/{job_id}/download-zip` using `{"file_ids": ["..."]}`.
 
 The older `POST /api/translate/stream`, `POST /api/translate`, and `POST /api/export` endpoints remain available for compatibility.
+
+## Speed and quality tuning
+
+Translation runs several batches in parallel, behind a client-side rate limiter that also honours `Retry-After` from the provider, so all workers pause together after a 429. Three quality modes are available in the UI:
+
+| Mode               | What it does                                                                                       | Requests for a 1,500-cue film (approx.) |
+| ------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Fast               | Parallel batches only                                                                              | ~60                                     |
+| Balanced (default) | + one "story bible" request (names, genders, address forms, recurring terms) shared by every batch | ~61                                     |
+| Best               | + an editor review pass on every batch that returns only corrected lines                           | ~120                                    |
+
+Settings in `backend/.env` (see `.env.example`): `LLM_BATCH_SIZE`, `LLM_CONCURRENCY`, `LLM_REQUESTS_PER_MINUTE`, `LLM_REASONING_EFFORT`, `LLM_REPAIR_ROUNDS`.
+
+- Free OpenRouter models allow about 20 requests/minute and 50 requests/day (1,000/day after a $10 top-up). The default `LLM_REQUESTS_PER_MINUTE=18` stays under the per-minute limit. If the daily quota is exhausted the job stops immediately with a clear message.
+- Cues the model skips, leaves untranslated or returns as broken JSON are re-requested on their own. If a few still fail they keep their original text and are listed in the warnings; the file is only marked failed when more than 15% of its cues could not be translated.
+- Leading ASS tags such as `{\an8}` are removed before translation and restored afterwards.
 
 ## Notes
 

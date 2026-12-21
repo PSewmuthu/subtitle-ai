@@ -10,6 +10,7 @@ type ItemStatus =
 
 type DialogueStyle = "natural" | "casual" | "formal" | "cinematic";
 type ProfanityHandling = "contextual" | "soften" | "censor";
+type QualityMode = "fast" | "balanced" | "best";
 
 interface SubtitleCue {
 	index?: number;
@@ -49,6 +50,7 @@ interface TranslationSettings {
 	style: DialogueStyle;
 	profanity: ProfanityHandling;
 	preserveEnglish: boolean;
+	quality: QualityMode;
 	glossary: string;
 	characterNotes: string;
 }
@@ -74,6 +76,7 @@ interface BatchTranslatePayload {
 		style: DialogueStyle;
 		profanity: ProfanityHandling;
 		preserve_english: boolean;
+		quality: QualityMode;
 		glossary: Record<string, string>;
 		character_notes: string;
 	};
@@ -136,6 +139,7 @@ export type {
 	ItemStatus,
 	DialogueStyle,
 	ProfanityHandling,
+	QualityMode,
 	SubtitleCue,
 	ParsedSubtitleData,
 	SubtitleItem,

@@ -2,6 +2,7 @@ import { Sparkles } from "lucide-react";
 import type {
 	DialogueStyle,
 	ProfanityHandling,
+	QualityMode,
 	TranslationSettings,
 } from "../types/subtitle.types";
 
@@ -66,6 +67,23 @@ function SettingsPanel({
 				</select>
 			</label>
 
+			<label className="field">
+				<span>Quality mode</span>
+				<select
+					value={settings.quality}
+					onChange={(e) =>
+						onUpdateSetting("quality", e.target.value as QualityMode)
+					}
+					disabled={!!busy}
+				>
+					<option value="fast">Fast: parallel batches only</option>
+					<option value="balanced">
+						Balanced: + consistent names and tone (recommended)
+					</option>
+					<option value="best">Best: + editor review pass (slower)</option>
+				</select>
+			</label>
+
 			<label className="toggle">
 				<input
 					type="checkbox"
@@ -75,14 +93,14 @@ function SettingsPanel({
 				/>
 				<span>
 					<b>Natural Sinhala-English mix</b>
-					<small>
-						Keep familiar English words where they sound natural.
-					</small>
+					<small>Keep familiar English words where they sound natural.</small>
 				</span>
 			</label>
 
 			<label className="field">
-				<span>Character and scene notes <small>Optional</small></span>
+				<span>
+					Character and scene notes <small>Optional</small>
+				</span>
 				<textarea
 					rows={3}
 					value={settings.characterNotes}
@@ -93,7 +111,9 @@ function SettingsPanel({
 			</label>
 
 			<label className="field">
-				<span>Preferred translations <small>Optional</small></span>
+				<span>
+					Preferred translations <small>Optional</small>
+				</span>
 				<textarea
 					rows={3}
 					value={settings.glossary}

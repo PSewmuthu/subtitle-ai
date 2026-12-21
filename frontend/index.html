@@ -8,7 +8,9 @@
 		<script>
 			try {
 				const savedTheme = localStorage.getItem("subtitle-ai-theme");
-				const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+				const prefersDark = window.matchMedia(
+					"(prefers-color-scheme: dark)",
+				).matches;
 				const theme =
 					savedTheme === "light" || savedTheme === "dark"
 						? savedTheme
@@ -18,7 +20,10 @@
 				document.documentElement.dataset.theme = theme;
 				document.documentElement.style.colorScheme = theme;
 			} catch (error) {
-				if (!(error instanceof DOMException) || error.name !== "SecurityError") {
+				if (
+					!(error instanceof DOMException) ||
+					error.name !== "SecurityError"
+				) {
 					throw error;
 				}
 				const theme = window.matchMedia("(prefers-color-scheme: dark)").matches

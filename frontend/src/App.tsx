@@ -31,7 +31,10 @@ function readThemePreference(): ThemePreference {
 		return stored === "light" || stored === "dark" ? stored : "system";
 	} catch (error) {
 		if (error instanceof DOMException && error.name === "SecurityError") {
-			console.warn("Theme preference storage is unavailable; using device theme.", error);
+			console.warn(
+				"Theme preference storage is unavailable; using device theme.",
+				error,
+			);
 			return "system";
 		}
 		throw error;
@@ -68,7 +71,8 @@ function App() {
 	const themeMenuRef = useRef<HTMLDetailsElement>(null);
 	const themeButtonRef = useRef<HTMLElement>(null);
 	const transitionIdRef = useRef(0);
-	const activeTheme = themePreference === "system" ? deviceTheme : themePreference;
+	const activeTheme =
+		themePreference === "system" ? deviceTheme : themePreference;
 
 	useEffect(() => {
 		const mediaQuery = window.matchMedia(COLOR_SCHEME_QUERY);
